@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Olauncher Startpage</title>
+    <link rel="icon" type="image/png" href="assets/startpageicon.png?v=2">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div id="background"></div> <!-- Fondo independiente -->
+
+    <div id="master-stage">
+        <!-- Panel de Ajustes -->
+        <section id="settings-view" class="panel">
+            <div class="settings-content">
+                <h2 class="settings-title">AJUSTES</h2>
+
+                <!-- Historial de elementos eliminados -->
+                <div class="sett-block">
+                    <div class="sett-header">HISTORIAL</div>
+                    <div id="history-list" class="list-container">
+                        <div class="empty-msg">VACIO</div> 
+                    </div>
+                    <!-- Panel de confirmación para borrar del historial -->
+                    <div id="confirm-panel" class="confirm-box" style="display:none;">
+                        <div class="confirm-text">
+                            ¿ESTAS SEGURO QUE QUIERES BORRAR PERMANENTEMENTE <span id="del-target-name">...</span>?
+                        </div>
+                        <div class="confirm-actions">
+                            <span class="sett-btn" onclick="window.confirmDel(true)">SEGURO</span>
+                            <span class="sett-btn" onclick="window.confirmDel(false)">NO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque de búsqueda con botón LIMPIAR CACHÉ -->
+                <div class="sett-block">
+                    <div class="sett-header">BÚSQUEDA</div>
+                    <div class="sett-actions">
+                        <span class="sett-btn" onclick="window.suggestions.confirmClearCache()">LIMPIAR CACHÉ</span>
+                    </div>
+                    <!-- Panel de confirmación para limpiar caché (dentro del bloque) -->
+                    <div id="confirm-cache-panel" class="confirm-box" style="display:none;">
+                        <div class="confirm-text">
+                            ¿BORRAR TODOS LOS CONTADORES DE BÚSQUEDA?
+                        </div>
+                        <div class="confirm-actions">
+                            <span class="sett-btn" onclick="window.suggestions.confirmClearCache(true)">SEGURO</span>
+                            <span class="sett-btn" onclick="window.suggestions.confirmClearCache(false)">NO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Editor JSON de CACHÉ DE BÚSQUEDA (NUEVO) -->
+                <div class="sett-block">
+                    <div class="sett-header">RESPALDO CACHÉ</div>
+                    <div id="json-cache" class="json-editor" contenteditable="true" spellcheck="false"></div>
+                    <div class="sett-actions">
+                        <span class="sett-btn" onclick="window.suggestions.impCache()">IMPORTAR</span>
+                        <span class="sett-btn" onclick="window.suggestions.expCache()">EXPORTAR</span>
+                        <span class="sett-btn" onclick="window.copyToClipboard('json-cache')">COPIAR</span>
+                        <span class="sett-btn" onclick="window.suggestions.saveCacheJson()">GUARDAR</span>
+                    </div>
+                </div>
+
+                <!-- Editor JSON de navegación -->
+                <div class="sett-block">
+                    <div class="sett-header">NAVEGACION</div>
+                    <div id="json-nav" class="json-editor" contenteditable="true" spellcheck="false"></div>
+                    <div class="sett-actions">
+                        <span class="sett-btn" onclick="window.imp('cfg')">IMPORTAR</span>
+                        <span class="sett-btn" onclick="window.exp('cfg')">EXPORTAR</span>
+                        <span class="sett-btn" onclick="window.copyToClipboard('json-nav')">COPIAR</span> 
+                        <span class="sett-btn" onclick="window.saveJson('cfg')">GUARDAR</span>
+                    </div>
+                </div>
+
+                <!-- Editor JSON de historial -->
+                <div class="sett-block">
+                    <div class="sett-header">RESPALDO HISTORIAL</div>
+                    <div id="json-hist" class="json-editor" contenteditable="true" spellcheck="false"></div>
+                    <div class="sett-actions">
+                        <span class="sett-btn" onclick="window.imp('hist')">IMPORTAR</span>
+                        <span class="sett-btn" onclick="window.exp('hist')">EXPORTAR</span>
+                        <span class="sett-btn" onclick="window.copyToClipboard('json-hist')">COPIAR</span> 
+                        <span class="sett-btn" onclick="window.saveJson('hist')">GUARDAR</span>
+                    </div>
+                </div>
+
+                <div style="height: 100px;"></div> 
+            </div>
+        </section>
+
+        <!-- Panel principal (launcher) -->
+        <section id="main-view" class="panel">
+            <div id="search-wrapper">
+                <input type="text" id="search-input" placeholder="_" spellcheck="false" autocomplete="off">
+                <div id="suggestions"></div>
+            </div>
+            <div id="viewport"></div>
+            <div id="btn-add" class="float-btn" onclick="window.ctrlModal('newSec')">＋</div>
+        </section>
+    </div>
+
+    <!-- Botón flotante de ajustes -->
+    <div id="btn-settings" class="float-btn" onclick="window.toggleSettings()">⚙</div>
+    
+    <!-- Contenedor de modales -->
+    <div id="modal-container" class="overlay"></div>
+
+    <!-- Scripts en orden correcto: core primero, luego app, luego suggestions y los específicos -->
+    <script src="js/app.js"></script>
+    <script src="js/suggestions.js"></script>
+    <script src="js/mobile.js"></script>
+    <script src="js/desktop.js"></script>
+</body>
+</html>

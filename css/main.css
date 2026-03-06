@@ -1,0 +1,481 @@
+:root {
+    --bg-dark: #000000;
+    --glass: rgba(18, 18, 18, 0.98);
+    --glass-sugg: rgba(0, 0, 0, 0.9);
+    --text: #ffffff;
+    --font-main: sans-serif;
+}
+
+/* Reset y base */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-main);
+    color: var(--text);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background: transparent; /* Fondo transparente para que no haya blanco */
+}
+
+/* Fondo independiente con imagen en mosaico */
+#background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/wallpapermosaic.jpeg');
+    background-repeat: repeat;
+    background-size: auto; /* Tamaño original de la imagen */
+    background-color: #000000; /* Color de relleno para áreas sin imagen */
+    z-index: -1;
+    transition: transform 0.5s ease;
+    /* Se ha eliminado la rotación */
+}
+
+/* --- MOTOR DE DESLIZAMIENTO (Stage y Paneles) --- */
+#master-stage {
+    display: flex;
+    width: 200vw;
+    height: 100vh;
+    transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+    transform: translateX(-100vw);
+    overflow-y: auto;
+    overflow-x: hidden;
+    touch-action: pan-y;
+}
+
+.panel {
+    width: 100vw;
+    min-height: 100vh;
+    height: auto;
+    flex-shrink: 0;
+    position: relative;
+    overflow-y: visible;
+    overflow-x: hidden;
+    touch-action: pan-y;
+}
+
+/* --- VISOR DE ENLACES --- */
+#viewport {
+    width: 100%;
+    padding: 150px 0;
+    box-sizing: border-box;
+    height: auto;
+}
+#viewport::-webkit-scrollbar { display: none; }
+
+/* --- BARRA DE BÚSQUEDA --- */
+#search-wrapper {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 4000;
+    pointer-events: none;
+}
+
+#search-input {
+    pointer-events: auto;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 32px;
+    font-weight: bold;
+    width: 1000px;
+    padding: 10px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+    border-radius: 12px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+#search-input::placeholder { color: rgba(255,255,255,0.7); }
+#search-input:focus {
+    width: 85%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    text-align: left;
+    padding-left: 20px;
+}
+
+/* --- CAJA DE SUGERENCIAS --- */
+#suggestions {
+    pointer-events: auto;
+    width: 85%;
+    margin-top: 5px;
+    background: rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+    border-radius: 15px;
+    display: none;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    max-height: 40vh;
+    overflow-y: auto;
+}
+
+.sugg-item {
+    padding: 15px 20px;
+    font-size: 16px;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    background: transparent;
+}
+.sugg-item:active {
+    background: rgba(255, 255, 255, 0.1);
+}
+.sugg-icon {
+    margin-right: 15px;
+    opacity: 0.5;
+    font-size: 14px;
+}
+
+/* --- BOTONES FLOTANTES --- */
+.float-btn {
+    position: fixed;
+    bottom: 35px;
+    font-size: 28px;
+    opacity: 0.5;
+    z-index: 6000;
+    cursor: pointer;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#btn-settings {
+    left: 25px;
+    z-index: 9999;
+    font-size: 32px;
+    transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+}
+body.settings-open #btn-settings {
+    transform: translateX(calc(100vw - 110px)) rotate(180deg);
+    opacity: 0.8;
+}
+
+#btn-add {
+    right: 25px;
+}
+
+/* --- ELEMENTOS DEL LAUNCHER (Swipe y Links) --- */
+.section-group {
+    width: 100%;
+    position: relative;
+    margin-bottom: 5px;
+}
+
+.swipe-wrapper {
+    display: flex;
+    width: 200vw;
+    transition: transform 0.35s cubic-bezier(0.2, 1, 0.3, 1);
+    will-change: transform;
+    touch-action: pan-x pan-y;
+}
+
+.content-box {
+    width: 100vw;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.glass-panel {
+    width: 100vw;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--glass);
+    border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+.sec-title {
+    display: block;
+    padding: 18px 40px;
+    font-size: 22px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 5px;
+    cursor: pointer;
+}
+
+.links-container {
+    display: none;
+    flex-direction: column;
+    padding-left: 20px;
+    background: rgba(0,0,0,0.15);
+}
+.links-container.active { display: flex; }
+
+.link-item {
+    display: block;
+    padding: 15px 40px;
+    font-size: 18px;
+    color: #eee;
+    text-decoration: none;
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    touch-action: auto;
+}
+
+.opt-btn {
+    width: 50px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    color: #fff;
+}
+.pencil-mod {
+    transform: rotate(180deg);
+    display: inline-block;
+}
+
+.dragging {
+    background: #111 !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+    z-index: 9999 !important;
+    transform: scale(1.02);
+    border-radius: 10px;
+}
+.dragging .links-container { display: none !important; }
+
+/* --- MODALES --- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(25px);
+    z-index: 5000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-card {
+    width: 85%;
+    max-width: 350px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+}
+.modal-card input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #555;
+    color: #fff;
+    font-size: 20px;
+    padding: 10px 0;
+    margin-bottom: 40px;
+    outline: none;
+    text-align: center;
+}
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+body.modal-open #btn-settings { display: none !important; }
+
+/* --- ESTILOS DE AJUSTES --- */
+.settings-content {
+    padding: 40px 25px;
+    color: #fff;
+    font-family: sans-serif;
+}
+.settings-title {
+    font-size: 24px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+.sett-block { margin-bottom: 50px; }
+.sett-header {
+    font-size: 12px;
+    opacity: 0.5;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* Historial en ajustes */
+#history-list {
+    min-height: 50px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.hist-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+    color: #eee;
+    transition: background 0.2s;
+}
+.hist-row:hover { background: rgba(255,255,255,0.05); }
+
+.hist-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+}
+.hist-tag {
+    font-size: 11px;
+    color: #aaa;
+    opacity: 0.7;
+    white-space: nowrap;
+}
+.hist-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+}
+
+.hist-opts {
+    display: flex;
+    gap: 15px;
+}
+.hist-action-btn {
+    font-size: 12px;
+    color: #ffffff;
+    font-weight: normal;
+    text-transform: lowercase;
+    cursor: pointer;
+    opacity: 0.7;
+    text-decoration: none;
+    user-select: none;
+}
+.hist-action-btn:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Panel de confirmación */
+.confirm-box {
+    margin-top: 15px;
+    padding: 20px;
+    background: rgba(200, 50, 50, 0.2);
+    border-left: 2px solid #ff4444;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.confirm-text {
+    font-size: 13px;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    color: #fff;
+}
+
+/* Editores JSON */
+.json-editor {
+    width: 100%;
+    min-height: 150px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-family: monospace;
+    font-size: 12px;
+    padding: 10px;
+    resize: vertical;
+    outline: none;
+    white-space: pre;
+    overflow-x: auto;
+    text-transform: none;
+    tab-size: 2;
+}
+.json-editor:focus { border-color: #fff; }
+
+.sett-actions {
+    display: flex;
+    margin-top: 10px;
+    gap: 20px;
+}
+.sett-btn {
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    user-select: none;
+}
+.sett-btn:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+.sett-btn.disabled {
+    opacity: 0.2;
+    pointer-events: none;
+    text-decoration: none;
+}
+
+/* Deslizamiento del escenario al abrir ajustes */
+body.settings-open #master-stage {
+    transform: translateX(0);
+}
+
+/* --- MENÚ CONTEXTUAL (ESCRITORIO) --- */
+.context-menu {
+    font-family: var(--font-main);
+    color: var(--text);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    animation: contextMenuFade 0.2s ease;
+}
+
+@keyframes contextMenuFade {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.context-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.context-menu-item:active {
+    background: rgba(255, 255, 255, 0.15);
+}
