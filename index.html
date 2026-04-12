@@ -8,111 +8,104 @@
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-    <div id="background"></div> <!-- Fondo independiente -->
+    <div id="background"></div>
 
     <div id="master-stage">
-        <!-- Panel de Ajustes -->
+        <!-- PANEL DE AJUSTES -->
         <section id="settings-view" class="panel">
             <div class="settings-content">
                 <h2 class="settings-title">AJUSTES</h2>
 
-                <!-- Historial de elementos eliminados -->
+                <!-- Historial de eliminados -->
                 <div class="sett-block">
                     <div class="sett-header">HISTORIAL</div>
                     <div id="history-list" class="list-container">
-                        <div class="empty-msg">VACIO</div> 
+                        <div class="empty-msg">VACÍO</div>
                     </div>
-                    <!-- Panel de confirmación para borrar del historial -->
                     <div id="confirm-panel" class="confirm-box" style="display:none;">
                         <div class="confirm-text">
-                            ¿ESTAS SEGURO QUE QUIERES BORRAR PERMANENTEMENTE <span id="del-target-name">...</span>?
+                            ¿ESTÁS SEGURO QUE QUIERES BORRAR PERMANENTEMENTE <span id="del-target-name">...</span>?
                         </div>
                         <div class="confirm-actions">
-                            <span class="sett-btn" onclick="window.confirmDel(true)">SEGURO</span>
-                            <span class="sett-btn" onclick="window.confirmDel(false)">NO</span>
+                            <span class="sett-btn" data-action="confirm-del-yes">SEGURO</span>
+                            <span class="sett-btn" data-action="confirm-del-no">NO</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Bloque de búsqueda con botón LIMPIAR CACHÉ -->
+                <!-- Caché de búsqueda -->
                 <div class="sett-block">
                     <div class="sett-header">BÚSQUEDA</div>
                     <div class="sett-actions">
-                        <span class="sett-btn" onclick="window.suggestions.confirmClearCache()">LIMPIAR CACHÉ</span>
+                        <span class="sett-btn" data-action="clear-cache">LIMPIAR CACHÉ</span>
                     </div>
-                    <!-- Panel de confirmación para limpiar caché (dentro del bloque) -->
                     <div id="confirm-cache-panel" class="confirm-box" style="display:none;">
-                        <div class="confirm-text">
-                            ¿BORRAR TODOS LOS CONTADORES DE BÚSQUEDA?
-                        </div>
+                        <div class="confirm-text">¿BORRAR TODOS LOS CONTADORES DE BÚSQUEDA?</div>
                         <div class="confirm-actions">
-                            <span class="sett-btn" onclick="window.suggestions.confirmClearCache(true)">SEGURO</span>
-                            <span class="sett-btn" onclick="window.suggestions.confirmClearCache(false)">NO</span>
+                            <span class="sett-btn" data-action="confirm-cache-yes">SEGURO</span>
+                            <span class="sett-btn" data-action="confirm-cache-no">NO</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Editor JSON de CACHÉ DE BÚSQUEDA (NUEVO) -->
+                <!-- Editor JSON Caché -->
                 <div class="sett-block">
                     <div class="sett-header">RESPALDO CACHÉ</div>
                     <div id="json-cache" class="json-editor" contenteditable="true" spellcheck="false"></div>
                     <div class="sett-actions">
-                        <span class="sett-btn" onclick="window.suggestions.impCache()">IMPORTAR</span>
-                        <span class="sett-btn" onclick="window.suggestions.expCache()">EXPORTAR</span>
-                        <span class="sett-btn" onclick="window.copyToClipboard('json-cache')">COPIAR</span>
-                        <span class="sett-btn" onclick="window.suggestions.saveCacheJson()">GUARDAR</span>
+                        <span class="sett-btn" data-action="import-cache">IMPORTAR</span>
+                        <span class="sett-btn" data-action="export-cache">EXPORTAR</span>
+                        <span class="sett-btn" data-action="copy-cache">COPIAR</span>
+                        <span class="sett-btn" data-action="save-cache">GUARDAR</span>
                     </div>
                 </div>
 
-                <!-- Editor JSON de navegación -->
+                <!-- Editor JSON Navegación -->
                 <div class="sett-block">
-                    <div class="sett-header">NAVEGACION</div>
+                    <div class="sett-header">NAVEGACIÓN</div>
                     <div id="json-nav" class="json-editor" contenteditable="true" spellcheck="false"></div>
                     <div class="sett-actions">
-                        <span class="sett-btn" onclick="window.imp('cfg')">IMPORTAR</span>
-                        <span class="sett-btn" onclick="window.exp('cfg')">EXPORTAR</span>
-                        <span class="sett-btn" onclick="window.copyToClipboard('json-nav')">COPIAR</span> 
-                        <span class="sett-btn" onclick="window.saveJson('cfg')">GUARDAR</span>
+                        <span class="sett-btn" data-action="import-nav">IMPORTAR</span>
+                        <span class="sett-btn" data-action="export-nav">EXPORTAR</span>
+                        <span class="sett-btn" data-action="copy-nav">COPIAR</span>
+                        <span class="sett-btn" data-action="save-nav">GUARDAR</span>
                     </div>
                 </div>
 
-                <!-- Editor JSON de historial -->
+                <!-- Editor JSON Historial -->
                 <div class="sett-block">
                     <div class="sett-header">RESPALDO HISTORIAL</div>
                     <div id="json-hist" class="json-editor" contenteditable="true" spellcheck="false"></div>
                     <div class="sett-actions">
-                        <span class="sett-btn" onclick="window.imp('hist')">IMPORTAR</span>
-                        <span class="sett-btn" onclick="window.exp('hist')">EXPORTAR</span>
-                        <span class="sett-btn" onclick="window.copyToClipboard('json-hist')">COPIAR</span> 
-                        <span class="sett-btn" onclick="window.saveJson('hist')">GUARDAR</span>
+                        <span class="sett-btn" data-action="import-hist">IMPORTAR</span>
+                        <span class="sett-btn" data-action="export-hist">EXPORTAR</span>
+                        <span class="sett-btn" data-action="copy-hist">COPIAR</span>
+                        <span class="sett-btn" data-action="save-hist">GUARDAR</span>
                     </div>
                 </div>
 
-                <div style="height: 100px;"></div> 
+                <div style="height: 100px;"></div>
             </div>
         </section>
 
-        <!-- Panel principal (launcher) -->
+        <!-- PANEL PRINCIPAL (LAUNCHER) -->
         <section id="main-view" class="panel">
             <div id="search-wrapper">
-                <input type="text" id="search-input" placeholder="_" spellcheck="false" autocomplete="off">
+                <input type="text" id="search-input" placeholder="Buscar o escribir URL" spellcheck="false" autocomplete="off">
                 <div id="suggestions"></div>
             </div>
             <div id="viewport"></div>
-            <div id="btn-add" class="float-btn" onclick="window.ctrlModal('newSec')">＋</div>
+            <div id="btn-add" class="float-btn" data-action="new-section">＋</div>
         </section>
     </div>
 
-    <!-- Botón flotante de ajustes -->
-    <div id="btn-settings" class="float-btn" onclick="window.toggleSettings()">⚙</div>
-    
-    <!-- Contenedor de modales -->
+    <div id="btn-settings" class="float-btn" data-action="toggle-settings">⚙</div>
     <div id="modal-container" class="overlay"></div>
 
-    <!-- Scripts en orden correcto: core primero, luego app, luego suggestions y los específicos -->
+    <!-- Scripts -->
     <script src="js/app.js"></script>
     <script src="js/suggestions.js"></script>
-    <script src="js/mobile.js"></script>
     <script src="js/desktop.js"></script>
+    <script src="js/mobile.js"></script>
 </body>
 </html>
